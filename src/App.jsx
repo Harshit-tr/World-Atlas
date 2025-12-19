@@ -5,7 +5,7 @@ import { About } from './components/about'
 import  Contact  from './components/contact'
 import Countries from './components/country'
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { Footer } from './components/fouter'
+import { Footer } from './components/footer'
 import  Header  from './components/header'
 import CountryDetails from './components/countryDetails'
 function App() {

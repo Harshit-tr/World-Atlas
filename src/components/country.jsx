@@ -13,35 +13,27 @@ const Countries = () => {
     }, []);
 
     const handleSort = (order) => {
-        if (sortOrder === order) {
-            setSortOrder("");
-        } else {
-            setSortOrder(order);
-        }
-    };
-
+    setSortOrder((prev) => (prev === order ? "" : order));
+  };
     const filteredCountries = countries.filter((c) => {
         const matchesSearch = c.name.common
-            .toLowerCase()
-            .includes(search.toLowerCase());
-
+        .toLowerCase()
+        .includes(search.toLowerCase());
+        
         const matchesRegion =
-            region === "all" || c.region === region;
-
+        region === "all" || c.region === region;
+        
         return matchesSearch && matchesRegion;
     });
-    let sortedCountries = [...countries];
-
+   const displayCountries = [...filteredCountries].sort((a, b) => {
     if (sortOrder === "asc") {
-        sortedCountries.sort((a, b) =>
-            a.name.common.localeCompare(b.name.common)
-        );
-    } else if (sortOrder === "desc") {
-        sortedCountries.sort((a, b) =>
-            b.name.common.localeCompare(a.name.common)
-        );
+      return a.name.common.localeCompare(b.name.common);
     }
-    const displayCountries = sortOrder ? sortedCountries : filteredCountries;
+    if (sortOrder === "desc") {
+      return b.name.common.localeCompare(a.name.common);
+    }
+    return 0; 
+  });
 
     return (
         <div className="container mx-auto px-6 py-7">
@@ -56,21 +48,18 @@ const Countries = () => {
                     onChange={(e) => setSearch(e.target.value)}
                     className="
             w-full sm:w-80
-            px-5 py-3
-            rounded-full
+            px-2 py-3
             bg-black
             text-white
-            border border-blue-500/40
-            outline-none
-            focus:ring-2 focus:ring-blue-500/40
+            border border-white/50
           "
                 />
                 <div className="flex gap-6">
                     <button
                         onClick={() => handleSort("asc")}
                         className={`px-4 py-2 rounded-full border ${sortOrder === "asc"
-                            ? "bg-blue-500 text-white"
-                            : "bg-black text-white border-blue-500/40"
+                            ? "bg-white text-black"
+                            : "bg-black text-white border-white/40"
                             }`}
                     >
                         Asc
@@ -79,8 +68,8 @@ const Countries = () => {
                     <button
                         onClick={() => handleSort("desc")}
                         className={`px-4 py-2 rounded-full border ${sortOrder === "desc"
-                            ? "bg-blue-500 text-white"
-                            : "bg-black text-white border-blue-500/40"
+                            ? "bg-white text-black"
+                            : "bg-black text-white border-white/40"
                             }`}
                     >
                         Desc
@@ -96,12 +85,10 @@ const Countries = () => {
             rounded-full
             bg-black
             text-white
-            border border-blue-500/40
-            outline-none
-            focus:ring-2 focus:ring-blue-500/40
+            border border-white/50
           "
                 >
-                    <option value="all">All Continents</option>
+                    <option value="all">All</option>
                     <option value="Africa">Africa</option>
                     <option value="Americas">Americas</option>
                     <option value="Asia">Asia</option>
@@ -112,29 +99,19 @@ const Countries = () => {
             </div>
 
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                 {displayCountries.map((c, i) => (
                     <div
                         key={i}
-                        className="
-              bg-black
-              rounded-2xl
-              px-2
-              py-4
-              min-h-[360px]
-              flex flex-col
-              gap-2
-              border border-blue-500/40
-              shadow-[0_0_20px_#1e40af]
-              transition-transform
-              hover:-translate-y-2
-            "
-                    >
-                        <img
-                            src={c.flags.svg}
-                            alt={c.name.common}
-                            className="h-32 w-full object-cover rounded-xl"
-                        />
+                        className="bg-black rounded-2xl mx-9 my-3 px-8 py-4 min-h-[200px] flex flex-col gap-2 border border-white/30">
+                        <div className="flex justify-center">
+                            <img
+                                src={c.flags.svg}
+                                alt={c.name.common}
+                                className="h-36 w-56 object-cover"
+                            />
+                        </div>
+
 
                         <h2 className="text-lg font-semibold mt-4 text-white">
                             {c.name.common}
@@ -150,12 +127,12 @@ const Countries = () => {
                             Capital: {c.capital?.[0]}
                         </p>
 
-                        <div className="mt-auto pt-4">
+                        <div className=" pt-2  ">
                             <Link
                                 to={`/country/${c.name.common}`}
-                                className="text-blue-400 hover:underline"
+                                className="inline-block px-6 py-2 border border-white/30 rounded-2xl text-white "
                             >
-                                Read More →
+                                Read More
                             </Link>
                         </div>
                     </div>
@@ -166,3 +143,9 @@ const Countries = () => {
 };
 
 export default Countries;
+
+
+
+
+
+

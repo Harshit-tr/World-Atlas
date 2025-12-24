@@ -1,14 +1,15 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { fetchCountryByName } from "../api/countriesApi";
+import { useQuery } from "@tanstack/react-query";
 
 const CountryDetails = () => {
   const { name } = useParams();
-  const [country, setCountry] = useState(null);
-
-  useEffect(() => {
-    fetchCountryByName(name).then(setCountry);
-  }, [name]);
+  const{data: country, isLoading, isError} = useQuery({
+    queryKey: ['country', name],
+    queryFn: () => fetchCountryByName(name),
+    enabled: !!name,
+  })
 
   if (!country) return <p className="text-white">Loading...</p>;
 

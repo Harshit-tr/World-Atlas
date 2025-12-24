@@ -1,30 +1,34 @@
 import { useEffect, useState } from "react";
 import { fetchAllCountries } from "../api/countriesApi";
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 
 const Countries = () => {
-    const [countries, setCountries] = useState([]);
     const [search, setSearch] = useState("");
     const [region, setRegion] = useState("all");
     const [sortOrder, setSortOrder] = useState("");
 
-    useEffect(() => {
-        fetchAllCountries().then(setCountries);
-    }, []);
+    const{data = [], isLoading, isError} = useQuery({
+        queryKey: ['countries'],
+        queryFn:fetchAllCountries,
+    })
 
     const handleSort = (order) => {
     setSortOrder((prev) => (prev === order ? "" : order));
   };
-    const filteredCountries = countries.filter((c) => {
+     const filteredCountries = Array.isArray(data)
+    ? data.filter((c) => {
         const matchesSearch = c.name.common
-        .toLowerCase()
-        .includes(search.toLowerCase());
-        
+          .toLowerCase()
+          .includes(search.toLowerCase());
+
         const matchesRegion =
-        region === "all" || c.region === region;
-        
+          region === "all" || c.region === region;
+
         return matchesSearch && matchesRegion;
-    });
+      })
+    : [];
+
    const displayCountries = [...filteredCountries].sort((a, b) => {
     if (sortOrder === "asc") {
       return a.name.common.localeCompare(b.name.common);

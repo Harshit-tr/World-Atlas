@@ -1,8 +1,13 @@
 import { FaLongArrowAltRight } from "react-icons/fa";
 import { About } from "./about";
+import { useRef } from "react";
 
 
 export const Home = () => {
+    const aboutRef = useRef(null);
+    const handleScroll = () => {
+        aboutRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     return (
         <div className="bg-black text-white">
             <main className="pt-16 flex items-center">
@@ -14,15 +19,16 @@ export const Home = () => {
                         <p className="text-grey-300 mb-8">
                             Discover the history, culture, and beauty of every nation. Sort, search, and filter through countries to find the details you need.
                         </p>
-                        <button className="flex items-center gap-3 bg-transparent text-white px-8 py-2 border border-white rounded-full font-semibold  transition">Start Exploring <FaLongArrowAltRight /></button>
+                        <button onClick={handleScroll} className="flex items-center gap-3 bg-transparent text-white px-8 py-2 border border-white rounded-full font-semibold  transition">Start Exploring <FaLongArrowAltRight /></button>
                     </div>
                     <div className="flex justify-center">
-                        <img src="/assets/world.png" alt="world map"  className="w-full"/>
+                        <img src="/assets/world.png" alt="world map" className="w-full" />
                     </div>
                 </div>
             </main>
-            <About/>
-
+            <div ref={aboutRef}>
+                <About />
+            </div>
         </div>
     );
 };
